@@ -120,3 +120,7 @@ dist
 .omp/routing-state.json
 # the rotated generation — `*.log` does not match a `.log.1` suffix
 .profile-router-telemetry.log.1
+
+# replay-cost: output and real prompt lists stay local
+replay-out/
+prompts.real.txt
