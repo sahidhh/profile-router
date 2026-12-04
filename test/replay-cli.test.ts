@@ -126,9 +126,19 @@ describe("price files and fixtures", () => {
     assert.equal(lines.length, 40);
   });
 
-  test("proof doc uses placeholders only", () => {
+  test("proof doc numbers match a replay of data/prompts-2026-12.txt", () => {
+    const realPrompts = path.join(ROOT, "data", "prompts-2026-12.txt");
+    const lines = fs.readFileSync(realPrompts, "utf-8").split(/\r?\n/).filter((l) => l.trim() !== "");
+    assert.equal(lines.length, 100);
+    const r = run(["--prompts", realPrompts, "--prices", DATA_PRICES]);
+    assert.equal(r.code, 0, r.stderr);
+    const out = parseJson(r.stdout);
     const doc = fs.readFileSync(DOCS, "utf-8");
-    for (const ph of ["{per100Routed}", "{per100AllOpus}", "{savingPct}", "{savingSonnetPct}"]) assert.ok(doc.includes(ph), ph);
-    assert.doesNotMatch(doc, /\$\d/, "doc must not contain dollar amounts");
+    assert.doesNotMatch(doc, /\{[A-Za-z]+\}/, "doc must not keep placeholders");
+    for (const usd of [out.per100.routed, out.per100.allOpus, out.per100.allSonnet]) {
+      assert.ok(doc.includes(`$${usd.toFixed(2)}`), `doc must show $${usd.toFixed(2)}`);
+    }
+    assert.ok(doc.includes(`${Math.round(out.savingPct.vsAllOpus)}% less than all-Opus`));
+    assert.ok(doc.includes(`${Math.round(out.savingPct.vsAllSonnet)}% less than all-Sonnet`));
   });
 });
