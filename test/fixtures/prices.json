@@ -1,0 +1,44 @@
+{
+  "minimax/minimax-m3": {
+    "inputPerMTok": 1,
+    "outputPerMTok": 5,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  },
+  "anthropic/claude-sonnet-5": {
+    "inputPerMTok": 10,
+    "outputPerMTok": 50,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  },
+  "deepseek/deepseek-v4-pro": {
+    "inputPerMTok": 2,
+    "outputPerMTok": 10,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  },
+  "anthropic/claude-opus-4-8": {
+    "inputPerMTok": 20,
+    "outputPerMTok": 100,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  },
+  "deepseek/deepseek-v4-flash": {
+    "inputPerMTok": 1,
+    "outputPerMTok": 2,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  },
+  "google/gemini-2.5-flash-lite": {
+    "inputPerMTok": 1,
+    "outputPerMTok": 1,
+    "source": null,
+    "date": null,
+    "synthetic": true
+  }
+}

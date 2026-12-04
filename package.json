@@ -8,6 +8,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "check": "npm run typecheck && npm test",
+    "replay": "node --experimental-strip-types --no-warnings scripts/replay-cost.ts",
     "install:global": "node --experimental-strip-types scripts/install-global.ts",
     "install:global:check": "node --experimental-strip-types scripts/install-global.ts --check"
   },

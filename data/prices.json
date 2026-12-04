@@ -1,0 +1,38 @@
+{
+  "minimax/minimax-m3": {
+    "inputPerMTok": 0.3,
+    "outputPerMTok": 1.2,
+    "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
+    "date": "2026-12-04"
+  },
+  "anthropic/claude-sonnet-5": {
+    "inputPerMTok": 2,
+    "outputPerMTok": 10,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "date": "2026-12-04"
+  },
+  "deepseek/deepseek-v4-pro": {
+    "inputPerMTok": 1.32,
+    "outputPerMTok": 3.96,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "date": "2026-12-04"
+  },
+  "anthropic/claude-opus-4-8": {
+    "inputPerMTok": 5,
+    "outputPerMTok": 25,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "date": "2026-12-04"
+  },
+  "deepseek/deepseek-v4-flash": {
+    "inputPerMTok": 0.3,
+    "outputPerMTok": 1.2,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "date": "2026-12-04"
+  },
+  "google/gemini-2.5-flash-lite": {
+    "inputPerMTok": 0.1,
+    "outputPerMTok": 0.4,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "date": "2026-12-04"
+  }
+}

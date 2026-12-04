@@ -1,0 +1,40 @@
+Compare two architecture options for splitting the billing service
+Sketch a redesign of the plugin loader so modules stay decoupled
+ok go on
+Record the architectural decision about the event bus boundaries
+Implement the retry helper for the HTTP client wrapper
+Add feature flags support to the settings page
+Write code for parsing the CSV export into typed rows
+Start with a failing test for the date formatter edge cases
+continue
+Review the diff on the cache invalidation branch
+Do a code review of the new pagination endpoint
+Audit the logging module for unbounded memory growth
+Give me a verdict on whether this branch is ready to merge
+Investigate why the nightly job hangs after the third batch
+Find the root cause of the flaky upload test on CI
+Debug the crash when the config file is empty
+Reproduce the bug report about duplicated notifications
+next one please
+Plan the schema migration for splitting the users table
+Write the database migration that backfills the new status column
+Rotate the leaked api key and auth token in the deploy settings
+Move the database password into the secret store at startup
+Hotfix the broken footer link on the pricing page
+Quick fix for the off-by-one in the pager component
+Urgent fix: the login button is invisible in dark mode
+Patch now the null check that breaks the export button
+Where is the retry limit configured in this repo
+Locate every caller of the deprecated parse function
+How many feature flags are still referenced in the code
+Show me the routes registered by the admin router
+Summarize what the queue worker does on shutdown
+Give me an overview of the folder layout for new contributors
+How does the cache key get built for search results
+What is the default timeout for outgoing requests
+Grep for hardcoded port numbers across the services
+Thanks, that was helpful for today and tomorrow too
+Draft a polite note declining the Friday meeting invite
+Let us pick this up again tomorrow morning after standup
+Convert these meeting notes into a short bulleted list for me
+Tell me a joke about compilers to lighten the mood
