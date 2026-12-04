@@ -59,8 +59,11 @@ describe("replay CLI", () => {
     assert.deepEqual(parseJson(r.stdout).tokens, { input: 1000, output: 100 });
   });
 
-  test("all-null data/prices.json: exits non-zero and names a model", () => {
-    const r = run(["--prompts", PROMPTS, "--prices", DATA_PRICES]);
+  test("all-null prices file: exits non-zero and names a model", () => {
+    const nulls = Object.fromEntries(
+      chainModels.map((m) => [m, { inputPerMTok: null, outputPerMTok: null, source: null, date: null }]),
+    );
+    const r = run(["--prompts", PROMPTS, "--prices", tmpFile("null-prices.json", JSON.stringify(nulls))]);
     assert.notEqual(r.code, 0);
     assert.ok(chainModels.some((m) => r.stderr.includes(m)), `stderr names no model: ${r.stderr}`);
   });
@@ -89,12 +92,23 @@ describe("replay CLI", () => {
 });
 
 describe("price files and fixtures", () => {
-  test("data/prices.json lists every chain model with all fields null", () => {
+  test("data/prices.json lists every chain model with a verified price, https source and date", () => {
     const prices = JSON.parse(fs.readFileSync(DATA_PRICES, "utf-8"));
     assert.deepEqual(Object.keys(prices).sort(), [...chainModels].sort());
     for (const m of chainModels) {
-      assert.deepEqual(prices[m], { inputPerMTok: null, outputPerMTok: null, source: null, date: null });
+      const p = prices[m];
+      assert.equal(typeof p.inputPerMTok, "number", m);
+      assert.equal(typeof p.outputPerMTok, "number", m);
+      assert.ok(p.inputPerMTok > 0 && p.outputPerMTok > 0, m);
+      assert.match(p.source, /^https:\/\//, m);
+      assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/, m);
+      assert.equal(p.synthetic, undefined, `${m} must not be synthetic`);
     }
+  });
+
+  test("data/prices.json drives a real replay (exit 0)", () => {
+    const r = run(["--prompts", PROMPTS, "--prices", DATA_PRICES]);
+    assert.equal(r.code, 0, r.stderr);
   });
 
   test("test/fixtures/prices.json covers the same models, every entry marked synthetic", () => {
